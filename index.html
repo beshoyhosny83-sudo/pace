@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pace — the exam time trainer</title>
+<meta name="description" content="Pace turns a marks list into a minute budget, then keeps you honest while you write.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">pace<span class="dot">.</span></div>
+  <p class="tag">time is the only thing you cannot revise</p>
+</header>
+
+<main id="app">
+
+  <section id="setup" class="card">
+    <h1>Budget the minutes</h1>
+    <p class="sub">List the questions and their marks. Pace splits your time by marks, not by gut feeling.</p>
+
+    <div class="row">
+      <label class="field grow">
+        <span>Exam</span>
+        <input id="examName" type="text" placeholder="Arabic — paper two" autocomplete="off">
+      </label>
+      <label class="field narrow">
+        <span>Minutes</span>
+        <input id="totalMin" type="number" min="1" max="600" value="180" inputmode="numeric">
+      </label>
+    </div>
+
+    <div class="qhead">
+      <span>Questions</span>
+      <button id="addQ" class="ghost" type="button">+ add question</button>
+    </div>
+    <ol id="qlist" class="qlist"></ol>
+
+    <div class="budget-line">
+      <span id="budgetNote">—</span>
+    </div>
+
+    <button id="start" class="primary" type="button">Start session</button>
+    <p class="hint">Space moves to the next question. P pauses.</p>
+  </section>
+
+  <section id="run" class="card hidden" aria-live="polite">
+    <div class="runhead">
+      <span id="runExam" class="runexam"></span>
+      <span id="runIndex" class="runindex"></span>
+    </div>
+
+    <h2 id="runQuestion" class="question"></h2>
+
+    <div class="clockwrap">
+      <div id="clock" class="clock">00:00</div>
+      <div id="clockNote" class="clocknote"></div>
+    </div>
+
+    <div class="overall">
+      <div class="bar"><div id="barFill" class="barfill"></div></div>
+      <div class="overallnote"><span id="elapsedNote"></span><span id="leftNote"></span></div>
+    </div>
+
+    <div class="controls">
+      <button id="pause" class="ghost" type="button">Pause</button>
+      <button id="plus" class="ghost" type="button">+1 min</button>
+      <button id="skip" class="ghost" type="button">Skip</button>
+      <button id="done" class="primary" type="button">Done</button>
+    </div>
+  </section>
+
+  <section id="report" class="card hidden">
+    <h1 id="reportTitle">Where the minutes went</h1>
+    <p id="reportSub" class="sub"></p>
+
+    <div id="leak" class="leak"></div>
+
+    <table class="report">
+      <thead>
+        <tr><th>Question</th><th class="num">Planned</th><th class="num">Actual</th><th class="num">Drift</th></tr>
+      </thead>
+      <tbody id="reportBody"></tbody>
+    </table>
+
+    <div class="controls">
+      <button id="again" class="ghost" type="button">Run it again</button>
+      <button id="newExam" class="primary" type="button">New exam</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span>Pace keeps everything in your browser. No account, no server.</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
